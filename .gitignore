@@ -25,6 +25,7 @@ node_modules/
 /vendor/*/artifacts/
 # lazygit 的 tarball 每個約 7 MB，放進 git 讓 clone 下來就能直接裝
 !/vendor/lazygit-offline/artifacts/
+!/vendor/herdr-app-offline/artifacts/
 
 # 上游原始碼快照。離線安裝完全不需要它（安裝只用 installers/ 和 artifacts/），
 # 留在本機是為了查路徑跟版本釘選。要重建的指令在各 bundle 的 README.md。
