@@ -7,6 +7,7 @@
 | [`terminal-browser-offline/`](terminal-browser-offline/README.md) | terminal-browser（終端機裡的瀏覽器）+ 它的 herdr plugin | `terminal-browser` |
 | [`tode-offline/`](tode-offline/README.md) | tode / terminal-code（終端機裡的 VS Code）+ code-server + 它的 herdr plugin | `tode` |
 | [`herdr-app-offline/`](herdr-app-offline/README.md) | Herdr app（GUI）+ herdr-core（`hc`） | `herdr-app`、`hc` |
+| [`lazygit-offline/`](lazygit-offline/README.md) | lazygit（終端機裡的 git UI），linux-x86_64 / arm64 | `lazygit` |
 
 前兩包的結構一樣（`herdr-app-offline/` 不同：沒有 herdr plugin，上游檔案放在 `releases/`，用 `fetch.sh` 補 artifacts，細節看它的 README）：
 
