@@ -34,6 +34,7 @@ src/                   上游原始碼快照（不在 git 裡）
   補齊指令在各自的 README。`artifacts/` 是因為單檔 128–238 MB 超過 GitHub
   100 MB 硬限制；`src/` 是因為離線安裝根本不需要它（只有查路徑、查版本才用）。
   搬機器用 `tar`（會把兩個都帶上），不要走 git。
+  例外是 `lazygit-offline/`：tarball 只有約 7 MB，有放進 git，clone 下來就能直接裝。
 - **`herdr plugin install` 在離線環境不能用**，它要 `git fetch` GitHub，
   而且會跑 plugin 的 `[[build]]`（上游是 `curl … | bash`）。
   離線走 `herdr plugin link <絕對路徑>` —— 不碰 git，但也不會跑 `[[build]]`，

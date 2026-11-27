@@ -9,17 +9,17 @@ lazygit 是單一個靜態連結的 Go binary，不依賴系統函式庫。目�
 
 ## 安裝指令
 
-### 步驟 0：在有網路的機器上打包
+### 步驟 0：把這包拿到目標機器上
 
-`artifacts/` 不在 git 裡（見最後一節），所以要用 tar 搬：
+`artifacts/` 已經在 git 裡，所以 clone 下來就是完整的，可以直接裝：
 
 ```bash
-cd /path/to/repo/vendor
-tar -czf lazygit-offline.tar.gz lazygit-offline/
-scp lazygit-offline.tar.gz <user>@<host>:~/
-# 到目標機器上
-tar -xzf ~/lazygit-offline.tar.gz && cd lazygit-offline
+git clone <這個 repo 的網址>
+cd <repo>/vendor/lazygit-offline
 ```
+
+目標機器不能連 GitHub 的話，就在有網路的機器 clone，再把 `lazygit-offline/`
+整個資料夾搬過去（tar、scp、隨身碟都可以）。
 
 ### 步驟 1：先驗包（不會動到系統）
 
@@ -82,27 +82,21 @@ lazygit
 install-offline.sh     離線安裝腳本
 manifest.txt           artifact 清單 + 官方 sha256
 LICENSE.upstream       上游的 MIT 授權
-artifacts/             release tarball（不在 git 裡）
+artifacts/             release tarball（在 git 裡，每個約 7 MB）
 ```
 
 上游沒有發佈安裝腳本（Ubuntu 的官方做法就是下載 tarball、解出 binary、放進 PATH），
 所以這包沒有 `installers/`，`install-offline.sh` 自己做這三步。
 
-### 從乾淨的 clone 補齊 `artifacts/`（需要網路）
+### 為什麼 `artifacts/` 進 git
 
-根目錄 `.gitignore` 的 `/vendor/*/artifacts/` 會擋掉這個目錄。tarball 每個只有約 7 MB，
-沒有超過 GitHub 的大小限制，擋掉只是為了跟其他包一致。
-
-```bash
-mkdir -p artifacts && cd artifacts
-for a in x86_64 arm64; do
-  curl -fLO https://github.com/jesseduffield/lazygit/releases/download/v0.66.3/lazygit_0.66.3_linux_$a.tar.gz
-done
-cd .. && ./install-offline.sh --list
-```
+其他包的 `artifacts/` 被根目錄 `.gitignore` 的 `/vendor/*/artifacts/` 擋著，
+因為它們的單檔超過 GitHub 100 MB 上限。lazygit 的 tarball 每個只有約 7 MB，
+所以 `.gitignore` 用 `!/vendor/lazygit-offline/artifacts/` 把這包例外放行，
+讓 `git clone` 下來就能直接裝。
 
 ### 升級到新版
 
-1. 把新版 tarball 下載到 `artifacts/`
+1. 把新版 tarball 下載到 `artifacts/`，刪掉舊版的檔案
 2. 從該版 release 的 `checksums.txt` 抄 sha256，更新 `manifest.txt` 的版本、檔名和 sha256
 3. `./install-offline.sh --list` 確認驗得過
