@@ -1,13 +1,14 @@
 # vendor/ — 離線安裝包
 
-兩個各自獨立、互不依賴的離線安裝包。要搬哪個就 tar 哪個，不用整包搬。
+各自獨立、互不依賴的離線安裝包。要搬哪個就 tar 哪個，不用整包搬。
 
 | 目錄 | 裝什麼 | 指令 |
 |---|---|---|
 | [`terminal-browser-offline/`](terminal-browser-offline/README.md) | terminal-browser（終端機裡的瀏覽器）+ 它的 herdr plugin | `terminal-browser` |
 | [`tode-offline/`](tode-offline/README.md) | tode / terminal-code（終端機裡的 VS Code）+ code-server + 它的 herdr plugin | `tode` |
+| [`herdr-app-offline/`](herdr-app-offline/README.md) | Herdr app（GUI）+ herdr-core（`hc`） | `herdr-app`、`hc` |
 
-每包的結構一樣：
+前兩包的結構一樣（`herdr-app-offline/` 不同：沒有 herdr plugin，上游檔案放在 `releases/`，用 `fetch.sh` 補 artifacts，細節看它的 README）：
 
 ```
 install-offline.sh     離線安裝腳本
@@ -19,7 +20,7 @@ artifacts/             release tarball（不在 git 裡）
 src/                   上游原始碼快照（不在 git 裡）
 ```
 
-在目標機器上，兩包都是同一組步驟（細節看各自的 README）：
+在目標機器上，前兩包是同一組步驟（細節看各自的 README）：
 
 ```bash
 ./install-offline.sh --list          # 先驗 sha256，不動系統
