@@ -20,10 +20,10 @@ node_modules/
 /scripts/remote-access/*
 !/scripts/remote-access/work-bootstrap.sh
 
-# 離線安裝用的 release tarball。單檔 128–238 MB，超過 GitHub 單檔 100 MB 硬限制，
-# 推上去會被拒。要搬到別台機器請用各 bundle README.md 裡的打包指令，不要走 git。
+# 離線安裝包的 release 檔預設不進 git：terminal-browser 和 tode 的單檔 129–239 MB，
+# 超過 GitHub 單檔 100 MB 的上限。單檔都在 50 MB 以下的包才在這裡加例外，
+# 讓 clone 下來就能直接裝。清單要跟 vendor/README.md 的表格一致。
 /vendor/*/artifacts/
-# lazygit 的 tarball 每個約 7 MB，放進 git 讓 clone 下來就能直接裝
 !/vendor/lazygit-offline/artifacts/
 !/vendor/herdr-app-offline/artifacts/
 !/vendor/estro-offline/artifacts/

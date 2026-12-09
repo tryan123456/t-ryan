@@ -1,23 +1,34 @@
 # CLAUDE.md
 
-Playwright browser automation. Tests in `tests/`, run with `npm test`.
-A Playwright MCP server is configured in `.mcp.json` for interactive browser control.
+這是 public repo，放了幾種互不相干的東西。每個資料夾放什麼、新東西要放哪裡，寫在
+[`README.md`](README.md)。照那份放；都不符合就先問使用者，不要在根目錄開新資料夾。
+這份只寫 agent 要遵守的規則。
 
-`apps/` 底下是各自獨立的專案，有自己的 `package.json` 與 `node_modules`，
-不共用 root 的依賴 — 要在該目錄底下跑 `npm install` / `npm run dev`
+## 一般規則
+
+- 根目錄的 `package.json` 只給 Playwright 用：測試在 `tests/`，執行 `npm test`。
+  `.mcp.json` 設定了 Playwright MCP server，可以互動操作瀏覽器。
+- `examples/<名稱>/` 是各自獨立的專案，有自己的 `package.json` 和 `node_modules`，
+  不共用根目錄的依賴。要在該目錄底下執行 `npm install`、`npm run dev`。
+- 搬動或改名資料夾時，在同一個 commit 裡更新 `README.md` 的表格，並用 `git grep <舊路徑>`
+  找出所有還寫著舊路徑的文件一起改。`apps/` 改名成 `examples/` 時漏了這一步，
+  CLAUDE.md 和 `examples/csv-merge/README.md` 寫錯路徑兩個月。
+- `gh` 用 repo 內的認證：`GH_CONFIG_DIR=.gh gh ...`。
 
 ## 離線工具包（`binaries/`、`vendor/`）
 
 這個 repo 的另一個用途：把工具打包進來，帶進**網路管制嚴格、要過資安掃描**的公司電腦
-（Apple Silicon Mac，沒有網路）。使用者看的說明在 [`binaries/README.md`](binaries/README.md)，
-這裡只寫 agent 要遵守的規則。
+（Apple Silicon Mac，沒有網路）。使用者看的說明在 [`binaries/README.md`](binaries/README.md)
+和 [`vendor/README.md`](vendor/README.md)，這裡只寫 agent 要遵守的規則。
 
 ### 放哪裡
 
 - 單一執行檔、app、外掛原始碼包 → `binaries/<工具>/<版本>/<上游原檔>`，旁邊放上游 `LICENSE`。
   **原檔不解開、不改名、不重新打包**，掃描工具才能拿雜湊值比對上游公開的 release。
+  上游 repo 沒有 LICENSE 檔的話，在 `binaries/README.md` 的表格寫明授權在哪裡，不要自己生一份。
 - 要多個元件配合、需要額外安裝流程的 → `vendor/<名稱>-offline/`（看 `vendor/README.md`）。
-- 單檔 >100 MB 推不上 GitHub，>50 MB 會被警告。
+- 單檔 >100 MB 推不上 GitHub，>50 MB 會被警告。`vendor/*/artifacts/` 預設不進 git，
+  單檔都在 50 MB 以下的包才在 `.gitignore` 加例外，並同步改 `vendor/README.md` 表格的「在 git 裡」那一欄。
 
 ### 挑工具與版本
 
@@ -30,7 +41,8 @@ A Playwright MCP server is configured in `.mcp.json` for interactive browser con
   也還沒經過供應鏈攻擊的觀察期。`binaries/_maintain/select-releases.py` 照這個規則挑版本，
   工具清單在同目錄的 `releases.tsv`。
 - 下載後一定比對上游公布的 sha256：GitHub release 用 API 的 `assets[].digest`，
-  其他來源用官網公布的值。對不上就停下來。
+  其他來源用官網公布的值。上游沒公布的（較舊的 GitHub release 沒有 `digest`），
+  就重新下載一次比對。對不上就停下來。
 - CLI 只收 arm64；GUI app 收上游的 universal 版。
 
 ### 安裝腳本的寫法
@@ -58,9 +70,11 @@ A Playwright MCP server is configured in `.mcp.json` for interactive browser con
 
 ### 新增或升級工具
 
-1. 在 `releases.tsv` 加一行（非 GitHub release 的工具直接手動下載），用 `select-releases.py` 挑版本
-2. 下載到 `binaries/<工具>/<版本>/`、比對 sha256、放 `LICENSE`
-3. 更新 `macos-tools.sha256`、`install-macos-*.sh`、`binaries/README.md` 的表格
+1. 在 `releases.tsv` 加一行（非 GitHub release 的工具直接手動下載），執行
+   `GH_CONFIG_DIR=.gh python3 -I binaries/_maintain/select-releases.py` 挑版本，它會列出 GitHub 記錄的 sha256
+2. 下載到 `binaries/<工具>/<版本>/`、比對 sha256、放 `LICENSE`；升級的話刪掉舊版本的資料夾
+3. 更新 `macos-tools.sha256`、`install-macos-*.sh`、`binaries/README.md` 的表格，
+   再跑 `shasum -a 256 -c macos-tools.sha256` 確認全部 OK
 4. 把工具加進 `_maintain/make-subset-tags.sh` 的 `CLI`／`ZSH`／`APPS` 清單（漏了它會報錯）
 5. 用假的 `HOME` 跑一次安裝
 
@@ -71,11 +85,6 @@ A Playwright MCP server is configured in `.mcp.json` for interactive browser con
   由 `binaries/_maintain/make-subset-tags.sh` 產生：每個 tag 指向一個沒有 parent 的 commit，
   裡面只有那一包的檔案。`binaries/` 的內容改了就要重新產生。
 - 分包 tag 已經推上去了，要移動就得 `git push --force origin <tag>`。**先問使用者。**
-
-### 其他
-
-- `gh` 用 repo 內的認證：`GH_CONFIG_DIR=.gh gh ...`。
-- 用 `10\.[0-9]+\.` 掃內網 IP 會誤判版本號（例如 `10.5.2`），看到命中要逐行確認。
 
 ## 推送前必須檢查機敏資料
 
@@ -94,6 +103,8 @@ git log --format='%an <%ae>%n%cn <%ce>' origin/main..HEAD | sort -u   # commit �
 的姓名與 email 不會出現在 `git diff` 或 `git ls-files` 裡，所以只掃前兩項會整個漏掉。
 本 repo 的正確身分是 `tryan <318998150+tryan123456@users.noreply.github.com>`；
 出現任何其他值（尤其是真實 gmail、含 `+公司名` 的 subaddress）就是問題，停下來問 user。
+
+用 `10\.[0-9]+\.` 掃內網 IP 會誤判版本號（例如 `10.5.2`），看到命中要逐行確認。
 
 ### 要找的東西
 

@@ -1,12 +1,12 @@
-# binaries/ — 上游原檔
+# binaries/：上游原檔
 
 每個工具一個資料夾，結構是 `<工具>/<版本>/<上游 release 原檔>`，旁邊放上游的 `LICENSE`。
-檔案都沒有改過，sha256 可以直接跟上游公開的 release 比對。
+檔案沒有解開、沒有改名、內容沒有改過，sha256 可以直接跟上游公開的 release 比對。
 
 | 資料夾 | 說明 |
 |---|---|
 | [`herdr/`](herdr/README.md) | herdr CLI，Linux 和 macOS |
-| `7zip/`、`winCodeSign/` | Windows 打包用 |
+| `7zip/`、`winCodeSign/` | electron-builder 打 Windows 安裝檔用，來自 [electron-builder-binaries](https://github.com/electron-userland/electron-builder-binaries/releases) 的 `7zip@1.0.0` 和 `winCodeSign-2.6.0` release。上游 repo 沒有 LICENSE 檔，7zip 的授權在 tarball 裡的 `7zip/LICENSE.txt`，winCodeSign 的壓縮檔裡沒有授權檔 |
 | 其他 | 下面這組 macOS 工具 |
 
 ## macOS 工具組
@@ -168,12 +168,7 @@ clone 或更新，在公司網路下會失敗。
 
 ### 升級某個工具
 
-1. 執行 `GH_CONFIG_DIR=.gh python3 -I binaries/_maintain/select-releases.py`，它會依兩週規則挑出版本，
-   並列出 GitHub 記錄的 sha256（工具清單在 `_maintain/releases.tsv`）
-2. 把新版 release 檔下載到 `<工具>/<新版本>/`，比對 sha256，刪掉舊版本的資料夾
-3. 更新 `macos-tools.sha256` 裡那一行，以及 `install-macos-*.sh` 裡的路徑
-4. 執行 `shasum -a 256 -c macos-tools.sha256`，確認全部 OK
-5. 執行 `binaries/_maintain/make-subset-tags.sh` 重新產生分包 tag
+步驟在 main 分支根目錄的 `CLAUDE.md`，「新增或升級工具」那一節。
 
 ### 驗到哪裡
 

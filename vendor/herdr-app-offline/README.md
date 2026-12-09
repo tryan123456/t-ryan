@@ -31,22 +31,17 @@ Intel Mac 上游本來就不支援。目標機器需要 `curl` 和 `tar`（上�
 5. 上游 app installer 遇到 core 裝失敗只會印一行就繼續（「Herdr 打開時會再提示」），
    離線環境不會有之後，所以這裡把它當失敗處理。
 
-## 補齊 artifacts/
+## artifacts/
 
-`artifacts/` 不在 git 裡（三個 target 加起來約 108 MB）。clone 下來之後，在有網路的機器上：
+`artifacts/` 在 git 裡，三個 target 加起來約 108 MB，單檔最大 36 MB，clone 下來就能直接裝。
+檔案缺了或壞了，在有網路的機器上重抓：
 
 ```bash
 ./fetch.sh                  # 全部 target
 ./fetch.sh linux-x86_64     # 只抓要用的
 ```
 
-會依照 `releases/*/latest.json` 下載，逐一比對 sha256，已經有的會跳過。
-
-搬機器用 tar，不要走 git：
-
-```bash
-tar -czf herdr-app-offline.tgz -C .. herdr-app-offline
-```
+`fetch.sh` 依照 `releases/*/latest.json` 下載，逐一比對 sha256，已經有的會跳過。
 
 ## 升級版本
 

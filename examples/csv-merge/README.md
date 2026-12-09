@@ -66,7 +66,7 @@ JP,     002,  200,      150,
 需要 Rust（rustup）和 Node.js。
 
 ```bash
-cd apps/csv-merge
+cd examples/csv-merge
 npm install
 
 # 原生版（目前機器的平台）
