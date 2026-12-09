@@ -168,10 +168,12 @@ clone 或更新，在公司網路下會失敗。
 
 ### 升級某個工具
 
-1. 把新版 release 檔下載到 `<工具>/<新版本>/`，刪掉舊版本的資料夾
-2. 比對 GitHub release 頁面上的 sha256
+1. 執行 `GH_CONFIG_DIR=.gh python3 -I binaries/_maintain/select-releases.py`，它會依兩週規則挑出版本，
+   並列出 GitHub 記錄的 sha256（工具清單在 `_maintain/releases.tsv`）
+2. 把新版 release 檔下載到 `<工具>/<新版本>/`，比對 sha256，刪掉舊版本的資料夾
 3. 更新 `macos-tools.sha256` 裡那一行，以及 `install-macos-*.sh` 裡的路徑
 4. 執行 `shasum -a 256 -c macos-tools.sha256`，確認全部 OK
+5. 執行 `binaries/_maintain/make-subset-tags.sh` 重新產生分包 tag
 
 ### 驗到哪裡
 
