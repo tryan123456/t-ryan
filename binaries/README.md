@@ -6,7 +6,7 @@
 | 資料夾 | 說明 |
 |---|---|
 | [`herdr/`](herdr/README.md) | herdr CLI，Linux 和 macOS |
-| `7zip/`、`winCodeSign/` | electron-builder 打 Windows 安裝檔用，來自 [electron-builder-binaries](https://github.com/electron-userland/electron-builder-binaries/releases) 的 `7zip@1.0.0` 和 `winCodeSign-2.6.0` release。上游 repo 沒有 LICENSE 檔，7zip 的授權在 tarball 裡的 `7zip/LICENSE.txt`，winCodeSign 的壓縮檔裡沒有授權檔 |
+| `7zip/` | electron-builder 打 Windows 安裝檔用，來自 [electron-builder-binaries](https://github.com/electron-userland/electron-builder-binaries/releases) 的 `7zip@1.0.0` release。上游 repo 沒有 LICENSE 檔，授權在 tarball 裡的 `7zip/LICENSE.txt` |
 | 其他 | 下面這組 macOS 工具 |
 
 ## macOS 工具組
@@ -165,6 +165,7 @@ clone 或更新，在公司網路下會失敗。
 | Raycast、Paste | 閉源、要連網帳號，Paste 還會送遙測資料並透過 iCloud 同步剪貼簿 |
 | powerlevel10k | 第一次執行時會從 GitHub 下載 `gitstatusd`，改用 starship |
 | Hammerspoon | 是能用 Lua 控制整台電腦的自動化引擎，資安審核不容易過 |
+| winCodeSign | 裡面有 Microsoft 的 `signtool.exe`，沒有附授權檔，不能公開散佈。electron-builder 要用時，從 electron-builder-binaries 的 `winCodeSign-2.6.0` release 下載 `winCodeSign-2.6.0.7z`，sha256 是 `cdaec7154dda7cc31f88d886e2489379a0625a737d610b5ae7f62a12f16743a4` |
 
 ### 升級某個工具
 

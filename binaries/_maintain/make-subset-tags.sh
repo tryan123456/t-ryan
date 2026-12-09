@@ -15,7 +15,7 @@ SRC="$(git rev-parse "${1:-HEAD}")"
 CLI="ripgrep fd fzf bat lsd zoxide delta jq yq xh difftastic hyperfine dust bottom watchexec just direnv starship glow yazi neovim k9s lazydocker"
 ZSH="zsh-autosuggestions zsh-syntax-highlighting zsh-completions fzf-tab zsh-history-substring-search"
 APPS="iterm2 rectangle alt-tab stats linearmouse maccy"
-NOT_MACOS="herdr 7zip winCodeSign _maintain"
+NOT_MACOS="herdr 7zip _maintain"
 CLI_FILES="README.md install-macos-cli.sh macos-tools.zshrc"
 APP_FILES="README.md install-macos-apps.sh"
 
