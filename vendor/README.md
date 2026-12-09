@@ -6,7 +6,6 @@
 |---|---|---|
 | [`terminal-browser-offline/`](terminal-browser-offline/README.md) | terminal-browser（終端機裡的瀏覽器）+ 它的 herdr plugin | `terminal-browser` |
 | [`tode-offline/`](tode-offline/README.md) | tode / terminal-code（終端機裡的 VS Code）+ code-server + 它的 herdr plugin | `tode` |
-| [`herdr-offline/`](herdr-offline/README.md) | herdr CLI 本體（裝 herdr plugin 要用的那個），每個版本一個資料夾，linux-x86_64 / aarch64、macos-x86_64 / aarch64 | `herdr` |
 | [`herdr-app-offline/`](herdr-app-offline/README.md) | Herdr app（GUI）+ herdr-core（`hc`） | `herdr-app`、`hc` |
 | [`lazygit-offline/`](lazygit-offline/README.md) | lazygit（終端機裡的 git UI），linux-x86_64 / arm64 | `lazygit` |
 | [`estro-offline/`](estro-offline/README.md) | Estro layout + 它的 8 個 herdr-app mod（含預先 build 好的 Go helper），linux-x86_64 / aarch64、macos-aarch64 | `install-offline.sh` 後在 Herdr 切 layout |
@@ -37,9 +36,9 @@ src/                   上游原始碼快照（不在 git 裡）
   100 MB 硬限制；`src/` 是因為離線安裝根本不需要它（只有查路徑、查版本才用）。
   搬機器用 `tar`（會把兩個都帶上），不要走 git。
   例外是 `lazygit-offline/`：tarball 只有約 7 MB，有放進 git，clone 下來就能直接裝。
-  `herdr-offline/` 也是：binary 放在版本資料夾裡（每個 22–30 MB），在 git 裡。
   `estro-offline/` 也是例外：整包（含 helper binary，約 28 MB）都在 git 裡，結構也不同，看它的 README。
 - **`herdr plugin install` 在離線環境不能用**，它要 `git fetch` GitHub，
   而且會跑 plugin 的 `[[build]]`（上游是 `curl … | bash`）。
+  herdr 本體的 binary 在 [`binaries/herdr/`](../binaries/herdr/README.md)。
   離線走 `herdr plugin link <絕對路徑>` —— 不碰 git，但也不會跑 `[[build]]`，
   所以本體要先用 `install-offline.sh` 裝好。`--link-plugin` 就是把這兩步接起來。
