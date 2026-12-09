@@ -24,7 +24,9 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 # from_tar <archive> <path inside archive> <command name>
+# A tool whose archive is not here (a partial tag such as zsh-plugins) is skipped.
 from_tar() {
+  [ -f "$HERE/$1" ] || return 0
   tar -xf "$HERE/$1" -C "$TMP" "$2"
   install -m 755 "$TMP/$2" "$BIN/$3"
   echo "  $3"
@@ -52,18 +54,26 @@ from_tar k9s/0.51.0/k9s_Darwin_arm64.tar.gz                         k9s         
 from_tar lazydocker/0.25.2/lazydocker_0.25.2_Darwin_arm64.tar.gz    lazydocker                               lazydocker
 
 # jq and direnv are published as bare executables, not archives.
-install -m 755 "$HERE/jq/1.8.2/jq-macos-arm64" "$BIN/jq" && echo "  jq"
-install -m 755 "$HERE/direnv/2.38.2/direnv.darwin-arm64" "$BIN/direnv" && echo "  direnv"
+if [ -f "$HERE/jq/1.8.2/jq-macos-arm64" ]; then
+  install -m 755 "$HERE/jq/1.8.2/jq-macos-arm64" "$BIN/jq" && echo "  jq"
+fi
+if [ -f "$HERE/direnv/2.38.2/direnv.darwin-arm64" ]; then
+  install -m 755 "$HERE/direnv/2.38.2/direnv.darwin-arm64" "$BIN/direnv" && echo "  direnv"
+fi
 
 # yazi ships two executables in a zip.
-unzip -q -o "$HERE/yazi/26.9.1/yazi-aarch64-apple-darwin.zip" -d "$TMP"
-install -m 755 "$TMP/yazi-aarch64-apple-darwin/yazi" "$BIN/yazi" && echo "  yazi"
-install -m 755 "$TMP/yazi-aarch64-apple-darwin/ya" "$BIN/ya" && echo "  ya"
+if [ -f "$HERE/yazi/26.9.1/yazi-aarch64-apple-darwin.zip" ]; then
+  unzip -q -o "$HERE/yazi/26.9.1/yazi-aarch64-apple-darwin.zip" -d "$TMP"
+  install -m 755 "$TMP/yazi-aarch64-apple-darwin/yazi" "$BIN/yazi" && echo "  yazi"
+  install -m 755 "$TMP/yazi-aarch64-apple-darwin/ya" "$BIN/ya" && echo "  ya"
+fi
 
 # neovim needs its lib/ and share/ next to bin/, so it keeps its own folder.
-rm -rf "$SHARE/nvim-macos-arm64"
-tar -xzf "$HERE/neovim/0.12.6/nvim-macos-arm64.tar.gz" -C "$SHARE"
-ln -sf "$SHARE/nvim-macos-arm64/bin/nvim" "$BIN/nvim" && echo "  nvim"
+if [ -f "$HERE/neovim/0.12.6/nvim-macos-arm64.tar.gz" ]; then
+  rm -rf "$SHARE/nvim-macos-arm64"
+  tar -xzf "$HERE/neovim/0.12.6/nvim-macos-arm64.tar.gz" -C "$SHARE"
+  ln -sf "$SHARE/nvim-macos-arm64/bin/nvim" "$BIN/nvim" && echo "  nvim"
+fi
 
 echo "== installing zsh plugins to $SHARE/zsh-plugins"
 for archive in \
@@ -73,6 +83,7 @@ for archive in \
   fzf-tab/1.3.0/fzf-tab-1.3.0.tar.gz \
   zsh-history-substring-search/1.1.0/zsh-history-substring-search-1.1.0.tar.gz
 do
+  [ -f "$HERE/$archive" ] || continue
   name="${archive%%/*}"
   rm -rf "$SHARE/zsh-plugins/$name"
   mkdir -p "$SHARE/zsh-plugins/$name"

@@ -29,6 +29,29 @@ cat macos-tools.zshrc >> ~/.zshrc && exec zsh   # zsh 設定，只要加一次
 
 只想裝其中幾個的話，直接照腳本裡對應那一行手動執行就好，每個工具都只有一兩行。
 
+### 只拿一部分：分包 tag
+
+不想把整個 repo 帶進公司掃描的話，可以只拿某一包。每個 tag 指向一個獨立的 commit，
+裡面**只有**那一包的檔案（`binaries/` 底下的路徑和 main 一樣）：
+
+| tag | 內容 | 裝法 |
+|---|---|---|
+| `herdr` | herdr CLI（Linux、macOS） | 看 `binaries/herdr/README.md` |
+| `zsh-plugins` | 5 個 zsh 外掛、fzf（fzf-tab 需要它）、`macos-tools.zshrc` | `install-macos-cli.sh` |
+| `iterm2` | iTerm2 | `install-macos-apps.sh` |
+| `macos-cli` | 全部 CLI 工具、zsh 外掛、`macos-tools.zshrc` | `install-macos-cli.sh` |
+| `macos-apps` | 全部 GUI app | `install-macos-apps.sh` |
+| `macos-tools` | 上面三個 macOS 分包的總和 | 兩支腳本都有 |
+
+```bash
+git clone --branch zsh-plugins --depth 1 <這個 repo 的網址>
+# 或在 GitHub 的 tag 頁面下載該 tag 的 zip
+```
+
+分包裡的 `macos-tools.sha256` 只列那一包有的檔案。兩支安裝腳本遇到不在包裡的工具會直接跳過，
+`macos-tools.zshrc` 也只會載入有裝的東西。這些 tag 沒有版本號，內容更新時會移到新的 commit；
+tag 指向的 commit 訊息裡記錄了它是從 main 的哪個 commit 切出來的。
+
 ### CLI 工具
 
 | 指令 | 工具 | 版本 | 用途 | 授權 |
