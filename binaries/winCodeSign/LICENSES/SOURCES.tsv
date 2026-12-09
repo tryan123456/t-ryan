@@ -1,0 +1,8 @@
+# <元件>	<壓縮檔裡的版本>	<授權原文的來源；開源元件的原始碼也在這裡>
+windows-sdk	10.0.17763.1（windows-10/）、Windows 8.1 SDK（windows-6/）	授權原文取自 electron-builder-binaries 的 win-codesign@1.3.3 release 裡 windows-kits-bundle-10_0_26100_0.zip 的 LICENSES/windows-sdk/，對應的是 SDK 10.0.26100.0。可轉散佈的檔案清單：https://learn.microsoft.com/en-us/legal/windows-sdk/redist
+rcedit	未標版本（Copyright 2013 GitHub）	授權原文取自 electron-builder-binaries 的 win-codesign@1.3.3 release 裡 rcedit-windows-2_0_0.zip 的 LICENSES/rcedit/。原始碼：https://github.com/electron/rcedit
+osslsigncode	2.1.0（linux/）、1.7.1 加 develar fork 的 master（darwin/）	https://github.com/mtrojnar/osslsigncode/tree/2.1 的 COPYING.txt、LICENSE.txt。darwin 版的原始碼：https://github.com/develar/osslsigncode
+libgsf	Ubuntu 18.04 的靜態函式庫，版本未標	https://github.com/GNOME/libgsf/tree/LIBGSF_1_14_41 的 COPYING（Ubuntu 18.04 的 libgsf 是 1.14.41）
+bzip2	1.0.6	https://gitlab.com/bzip2/bzip2/-/tree/bzip2-1.0.6 的 LICENSE
+zlib	1.2.11	https://github.com/madler/zlib/tree/v1.2.11 的 README，授權在「Copyright notice」那一段
+openssl	1.0.2q（openssl-ia32/）、1.0.2l（darwin/10.12/lib/）	https://github.com/openssl/openssl/tree/OpenSSL_1_0_2q 的 LICENSE。openssl-ia32/ 裡也附了同一份 OpenSSL License.txt

@@ -1,0 +1,12 @@
+# <winCodeSign-2.6.0.7z 裡的路徑或 glob>	<元件>：授權原文在 LICENSES/<元件>/
+windows-10/*/*	windows-sdk
+windows-6/*	windows-sdk
+rcedit-*.exe	rcedit
+linux/osslsigncode	osslsigncode
+linux/osslsigncode	libgsf
+linux/osslsigncode	bzip2
+linux/osslsigncode	zlib
+darwin/osslsigncode	osslsigncode
+darwin/*/osslsigncode	osslsigncode
+darwin/10.12/lib/*	openssl
+openssl-ia32/*	openssl

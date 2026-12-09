@@ -26,6 +26,8 @@
 - 單一執行檔、app、外掛原始碼包 → `binaries/<工具>/<版本>/<上游原檔>`，旁邊放上游 `LICENSE`。
   **原檔不解開、不改名、不重新打包**，掃描工具才能拿雜湊值比對上游公開的 release。
   上游 repo 沒有 LICENSE 檔的話，在 `binaries/README.md` 的表格寫明授權在哪裡，不要自己生一份。
+  原檔裡有多個不同授權的元件時，照 `binaries/winCodeSign/LICENSES/` 的格式放：`MANIFEST.tsv` 對應檔案和元件，
+  `SOURCES.tsv` 記版本和來源，`<元件>/` 放從固定版本上游原樣複製的授權原文。
 - 要多個元件配合、需要額外安裝流程的 → `vendor/<名稱>-offline/`（看 `vendor/README.md`）。
 - 單檔 >100 MB 推不上 GitHub，>50 MB 會被警告。`vendor/*/artifacts/` 預設不進 git，
   單檔都在 50 MB 以下的包才在 `.gitignore` 加例外，並同步改 `vendor/README.md` 表格的「在 git 裡」那一欄。
